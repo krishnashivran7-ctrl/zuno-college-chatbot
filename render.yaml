@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: zuno-college-chatbot
+    name: zuno-connect-ai
     runtime: docker
     plan: free
     region: singapore
