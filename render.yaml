@@ -7,6 +7,8 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
+    domains:
+      - masterweb.in
     envVars:
       - key: COOKIE_SECURE
         value: "true"
