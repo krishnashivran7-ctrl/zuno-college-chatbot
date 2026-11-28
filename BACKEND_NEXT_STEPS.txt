@@ -1,0 +1,36 @@
+ZUNO BACKEND OVERVIEW
+====================
+
+Zuno is a general-purpose AI assistant. The active application uses Flask,
+Groq, Supabase, optional web search, and document extraction.
+
+Main user endpoints
+-------------------
+- GET /health: application, assistant, account-sync, and guest-memory status.
+- POST /api/chat: general chat with bounded conversation context, optional
+  earlier-chat memory, and optional extracted document text.
+- POST /api/files/extract: text extraction from supported document and image
+  formats; uploads are processed in memory.
+- POST /api/auth/register and related auth routes: account creation, email OTP,
+  sign-in, Google sign-in, and session management.
+- /api/conversations: signed-in users' own saved conversation history.
+- /api/admin/knowledge: admin-only source-backed, reusable knowledge records.
+
+Knowledge and answers
+---------------------
+- The assistant may use verified source-backed knowledge and relevant FAQs
+  across topics. Live search snippets are treated as unverified leads.
+- Unknown or time-sensitive information should be presented with appropriate
+  uncertainty. Sources are included when available.
+- Teaching behavior asks for missing constraints, adapts to the learner's level,
+  and uses examples and understanding checks.
+- Guest cross-chat memory is browser-local. Signed-in cross-chat memory reads
+  only messages owned by that account.
+
+Storage notes
+-------------
+- Supabase tables and indexes are defined in supabase_schema.sql.
+- Existing deployments may still contain unused legacy database columns. The
+  active assistant and admin APIs do not read or write those fields.
+- Configure provider credentials in the hosting environment; never commit
+  secrets or .env files.
