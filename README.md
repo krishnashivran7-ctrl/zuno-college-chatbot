@@ -1,6 +1,8 @@
 # Zuno Connect AI
 
-A general-purpose AI assistant built with Flask, Supabase, HTML/CSS/JavaScript and a Groq-powered answer engine. Zuno helps people learn, write, research, plan, analyze documents and think through decisions.
+Zuno is an independent, student-focused AI learning companion, with a general assistant mode. It is aligned with the broad Smart Education direction of SIH 2025 problem statement **SIH25140 — Student Innovation**. Students can learn concepts step by step, practise topics, plan revision, and ask questions about supported notes and documents in English, Hindi, or Hinglish. The adaptive learning experience runs through Zuno's configured Groq API; Neon 1.5 is a response workflow, not a separately trained model.
+
+See [`SIH25140_ALIGNMENT.md`](SIH25140_ALIGNMENT.md) for the scope, feature mapping, limitations, and references. This alignment does not mean Zuno was officially selected by SIH.
 
 ## Features
 - AI research assistant
